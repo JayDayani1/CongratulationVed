@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎉 વેદ હરિભાઈ દયાણી — અભિનંદન!</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700;900&family=Playfair+Display:wght@700;900&display=swap');
+
+  :root {
+    --gold: #FFD700;
+    --gold-light: #FFF0A0;
+    --gold-dark: #B8860B;
+    --royal: #1a237e;
+    --royal-light: #283593;
+    --royal-mid: #3949ab;
+    --sky: #e8eaf6;
+    --white: #ffffff;
+    --glass: rgba(255,255,255,0.12);
+    --glass-border: rgba(255,255,255,0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans Gujarati', sans-serif;
+    background: linear-gradient(135deg, #0d1b6e 0%, #1a237e 30%, #1565c0 60%, #0d47a1 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--white);
+  }
+
+  /* ── CANVAS LAYER ── */
+  #fireworks-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  /* ── FLOATING STARS ── */
+  .star-field {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    color: var(--gold);
+    font-size: 1.2rem;
+    animation: floatStar linear infinite;
+    opacity: 0;
+  }
+  @keyframes floatStar {
+    0%   { transform: translateY(110vh) rotate(0deg);   opacity: 0; }
+    10%  { opacity: 0.9; }
+    90%  { opacity: 0.7; }
+    100% { transform: translateY(-10vh)  rotate(720deg); opacity: 0; }
+  }
+
+  /* ── CONFETTI ── */
+  .confetti-piece {
+    position: fixed;
+    width: 10px; height: 14px;
+    top: -20px;
+    animation: confettiFall linear infinite;
+    pointer-events: none;
+    z-index: 998;
+    border-radius: 2px;
+  }
+  @keyframes confettiFall {
+    0%   { transform: translateY(-20px) rotate(0deg);   opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ── BALLOONS ── */
+  .balloon-container {
+    position: fixed;
+    bottom: -200px;
+    width: 100%;
+    pointer-events: none;
+    z-index: 997;
+  }
+  .balloon {
+    position: absolute;
+    bottom: 0;
+    font-size: 3.5rem;
+    animation: balloonRise ease-in forwards;
+  }
+  @keyframes balloonRise {
+    0%   { transform: translateY(0) rotate(-5deg);  opacity: 1; }
+    50%  { transform: translateY(-60vh) rotate(5deg);  opacity: 1; }
+    100% { transform: translateY(-120vh) rotate(-3deg); opacity: 0; }
+  }
+
+  /* ── WRAPPER ── */
+  .page-wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 1.2rem 4rem;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    text-align: center;
+    padding: 6rem 1rem 4rem;
+    position: relative;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold), #FFA000);
+    color: var(--royal);
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 0.45rem 1.4rem;
+    border-radius: 50px;
+    letter-spacing: 0.05em;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 20px rgba(255,215,0,0.5);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 4px 20px rgba(255,215,0,0.5); transform: scale(1); }
+    50%      { box-shadow: 0 4px 40px rgba(255,215,0,0.9); transform: scale(1.04); }
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 6vw, 3.8rem);
+    font-weight: 900;
+    line-height: 1.25;
+    color: var(--gold);
+    text-shadow: 0 2px 30px rgba(255,215,0,0.6), 0 0 60px rgba(255,215,0,0.3);
+    margin-bottom: 1rem;
+    animation: heroEntrance 1s cubic-bezier(.22,1,.36,1) both;
+  }
+  @keyframes heroEntrance {
+    from { opacity: 0; transform: translateY(40px) scale(0.9); }
+    to   { opacity: 1; transform: translateY(0)    scale(1);   }
+  }
+  .hero-sub {
+    font-size: clamp(1.1rem, 3vw, 1.55rem);
+    color: rgba(255,255,255,0.88);
+    margin-bottom: 2rem;
+    animation: heroEntrance 1s 0.2s cubic-bezier(.22,1,.36,1) both;
+  }
+  .score-hero {
+    display: inline-block;
+    font-size: clamp(3rem, 10vw, 6rem);
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--gold) 0%, #fff 50%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 4px 12px rgba(255,215,0,0.5));
+    animation: heroEntrance 1s 0.4s cubic-bezier(.22,1,.36,1) both, shimmer 3s linear infinite;
+    background-size: 200% auto;
+  }
+  @keyframes shimmer {
+    from { background-position: 0% center; }
+    to   { background-position: 200% center; }
+  }
+  .percentile-chip {
+    display: inline-block;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    padding: 0.6rem 2rem;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    margin-top: 1rem;
+    animation: heroEntrance 1s 0.6s cubic-bezier(.22,1,.36,1) both;
+  }
+
+  /* ── GLASS CARD ── */
+  .glass-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 24px;
+    padding: 2rem 2.2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .glass-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 60px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+  }
+  .section-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    text-align: center;
+    text-shadow: 0 2px 12px rgba(255,215,0,0.4);
+  }
+  .section-icon { margin-right: 0.5rem; }
+
+  /* ── RESULTS TABLE ── */
+  .results-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .subject-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem 1rem;
+    background: rgba(255,255,255,0.07);
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.1);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .subject-row:hover { background: rgba(255,255,255,0.12); }
+  .subject-row.science-row {
+    background: linear-gradient(135deg, rgba(255,215,0,0.18), rgba(255,160,0,0.1));
+    border-color: rgba(255,215,0,0.4);
+    box-shadow: 0 0 20px rgba(255,215,0,0.15);
+  }
+  .subject-name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.9);
+  }
+  .subject-score {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+  .grade-badge {
+    background: linear-gradient(135deg, #4caf50, #388e3c);
+    color: white;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: 8px;
+    letter-spacing: 0.05em;
+  }
+  .star-badge {
+    font-size: 1.3rem;
+    margin-left: 0.4rem;
+    animation: starSpin 2s linear infinite;
+  }
+  @keyframes starSpin {
+    0%   { transform: rotate(0deg) scale(1); }
+    50%  { transform: rotate(180deg) scale(1.3); }
+    100% { transform: rotate(360deg) scale(1); }
+  }
+  .progress-wrap {
+    grid-column: 1 / -1;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50px;
+    height: 8px;
+    overflow: hidden;
+    margin-top: 0.2rem;
+  }
+  .progress-bar {
+    height: 100%;
+    border-radius: 50px;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold), #fff8dc);
+    width: 0%;
+    transition: width 1.6s cubic-bezier(.22,1,.36,1);
+    box-shadow: 0 0 10px rgba(255,215,0,0.5);
+  }
+  .science-row .progress-bar {
+    background: linear-gradient(90deg, #ff6f00, var(--gold), #fff);
+    box-shadow: 0 0 16px rgba(255,215,0,0.8);
+  }
+  .total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.2rem;
+    background: linear-gradient(135deg, rgba(255,215,0,0.2), rgba(255,160,0,0.15));
+    border: 1.5px solid rgba(255,215,0,0.5);
+    border-radius: 16px;
+    margin-top: 0.5rem;
+    font-weight: 700;
+    font-size: 1.15rem;
+  }
+  .total-label { color: rgba(255,255,255,0.9); }
+  .total-score { color: var(--gold); font-size: 1.4rem; }
+
+  /* ── SCIENCE POPUP BADGE ── */
+  .science-popup {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    z-index: 1000;
+    background: linear-gradient(135deg, #1a237e, #283593);
+    border: 3px solid var(--gold);
+    border-radius: 30px;
+    padding: 2.5rem 3rem;
+    text-align: center;
+    box-shadow: 0 0 80px rgba(255,215,0,0.6), 0 20px 60px rgba(0,0,0,0.5);
+    animation: popupAppear 0.6s 3s cubic-bezier(.34,1.56,.64,1) forwards;
+    max-width: 90vw;
+  }
+  @keyframes popupAppear {
+    to { transform: translate(-50%, -50%) scale(1); }
+  }
+  .popup-close {
+    position: absolute;
+    top: 0.8rem; right: 1rem;
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.6);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .popup-close:hover { color: var(--gold); }
+  .popup-star-ring {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+    animation: ringRotate 4s linear infinite;
+  }
+  @keyframes ringRotate {
+    0%   { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  .popup-hundred {
+    font-size: 5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--gold), #fff, var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin: 0.3rem 0;
+    text-shadow: none;
+    filter: drop-shadow(0 4px 16px rgba(255,215,0,0.7));
+  }
+  .popup-subject {
+    font-size: 1.3rem;
+    color: var(--gold-light);
+    margin-bottom: 0.8rem;
+  }
+  .popup-msg {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.6;
+  }
+  .popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    z-index: 999;
+    opacity: 0;
+    animation: fadeOverlay 0.4s 3s ease forwards;
+    cursor: pointer;
+  }
+  @keyframes fadeOverlay {
+    to { opacity: 1; }
+  }
+
+  /* ── MESSAGE SECTION ── */
+  .message-card {
+    text-align: center;
+    padding: 2.5rem 2rem;
+  }
+  .message-text {
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    line-height: 2;
+    color: rgba(255,255,255,0.92);
+    margin-bottom: 1.5rem;
+  }
+  .message-text strong {
+    color: var(--gold);
+    font-size: 1.15em;
+  }
+  .signature {
+    display: inline-block;
+    color: var(--gold-light);
+    font-style: italic;
+    font-size: 1.05rem;
+    border-top: 1px solid rgba(255,215,0,0.3);
+    padding-top: 1rem;
+    margin-top: 1rem;
+  }
+
+  /* ── PHOTO GALLERY ── */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.2rem;
+  }
+  .photo-slot {
+    aspect-ratio: 4/3;
+    border-radius: 18px;
+    border: 2px dashed rgba(255,215,0,0.4);
+    background: rgba(255,255,255,0.06);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: rgba(255,215,0,0.6);
+    font-size: 0.85rem;
+    overflow: hidden;
+    transition: border-color 0.3s, background 0.3s;
+    cursor: pointer;
+  }
+  .photo-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+    display: none;
+  }
+  .photo-slot img.loaded { display: block; }
+  .photo-slot:hover {
+    border-color: rgba(255,215,0,0.8);
+    background: rgba(255,255,255,0.1);
+  }
+  .photo-icon { font-size: 2.5rem; }
+
+  /* ── FUN FACTS ── */
+  .facts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .fact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: rgba(255,255,255,0.07);
+    border-radius: 14px;
+    border-left: 4px solid var(--gold);
+    line-height: 1.7;
+    font-size: 0.97rem;
+    color: rgba(255,255,255,0.9);
+    transition: background 0.3s;
+  }
+  .fact-item:hover { background: rgba(255,255,255,0.12); }
+  .fact-num {
+    flex-shrink: 0;
+    width: 32px; height: 32px;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    color: var(--royal);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900;
+    font-size: 0.85rem;
+    margin-top: 0.1rem;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding: 3rem 1rem 2rem;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.85rem;
+  }
+  .footer-heart {
+    display: inline-block;
+    color: #ef5350;
+    animation: heartBeat 1.5s ease-in-out infinite;
+    font-size: 1.1rem;
+  }
+  @keyframes heartBeat {
+    0%,100% { transform: scale(1); }
+    14%      { transform: scale(1.3); }
+    28%      { transform: scale(1); }
+    42%      { transform: scale(1.2); }
+    56%      { transform: scale(1); }
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .glass-card { padding: 1.5rem 1.2rem; }
+    .subject-row { grid-template-columns: 1fr auto auto; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Canvas for fireworks -->
+<canvas id="fireworks-canvas"></canvas>
+
+<!-- Floating star field -->
+<div class="star-field" id="starField"></div>
+
+<!-- Confetti -->
+<div id="confettiContainer"></div>
+
+<!-- Balloon container -->
+<div class="balloon-container" id="balloonContainer"></div>
+
+<!-- Science 100 popup -->
+<div class="popup-overlay" id="popupOverlay" onclick="closePopup()"></div>
+<div class="science-popup" id="sciencePopup">
+  <button class="popup-close" onclick="closePopup()">✕</button>
+  <div class="popup-star-ring">⭐🌟✨🌟⭐</div>
+  <div class="popup-hundred">100</div>
+  <div class="popup-subject">🔬 વિજ્ઞાનમાં સંપૂર્ણ ગુણ!</div>
+  <div class="popup-msg">
+    સો માંથી સો!<br>
+    <strong style="color:var(--gold)">Perfect Score!</strong><br>
+    વેદ, આ અદ્ભુત છે! 🎊
+  </div>
+</div>
+
+<!-- ════════════════════════════════════ PAGE ════════════════════════════════════ -->
+<div class="page-wrapper">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">🏆 ધોરણ ૧૦ · GSEB · 2025-26</div>
+    <h1>વેદ, તારા પરિણામ જોઈ ગર્વ થયો!</h1>
+    <p class="hero-sub">વેદ હરિભાઈ દયાણી — એક સિતારો જે ચમક્યો!</p>
+    <div class="score-hero">581/600</div>
+    <br>
+    <div class="percentile-chip">🎯 Percentile: <strong>99.84</strong> &nbsp;|&nbsp; All Subjects: <strong>A1</strong></div>
+  </section>
+
+  <!-- RESULTS CARD -->
+  <div class="glass-card reveal">
+    <div class="section-title"><span class="section-icon">📊</span>પરિણામ પત્રક</div>
+    <div class="results-grid">
+
+      <div class="subject-row" data-score="94">
+        <span class="subject-name">ગુજરાતી</span>
+        <span class="subject-score">94/100</span>
+        <span class="grade-badge">A1</span>
+        <div class="progress-wrap"><div class="progress-bar"></div></div>
+      </div>
+
+      <div class="subject-row" data-score="95">
+        <span class="subject-name">સામાજિક વિજ્ઞાન</span>
+        <span class="subject-score">95/100</span>
+        <span class="grade-badge">A1</span>
+        <div class="progress-wrap"><div class="progress-bar"></div></div>
+      </div>
+
+      <div class="subject-row science-row" data-score="100">
+        <span class="subject-name">
+          🔬 વિજ્ઞાન
+          <span class="star-badge">⭐</span>
+        </span>
+        <span class="subject-score" style="font-size:1.35rem">100/100</span>
+        <span class="grade-badge" style="background:linear-gradient(135deg,#f57f17,#fbc02d);color:#1a237e">A1 ★</span>
+        <div class="progress-wrap"><div class="progress-bar"></div></div>
+      </div>
+
+      <div class="subject-row" data-score="99">
+        <span class="subject-name">ગણિત</span>
+        <span class="subject-score">99/100</span>
+        <span class="grade-badge">A1</span>
+        <div class="progress-wrap"><div class="progress-bar"></div></div>
+      </div>
+
+      <div class="subject-row" data-score="94">
+        <span class="subject-name">અંગ્રેજી</span>
+        <span class="subject-score">94/100</span>
+        <span class="grade-badge">A1</span>
+        <div class="progress-wrap"><div class="progress-bar"></div></div>
+      </div>
+
+      <div class="subject-row" data-score="99">
+        <span class="subject-name">સંસ્કૃત</span>
+        <span class="subject-score">99/100</span>
+        <span class="grade-badge">A1</span>
+        <div class="progress-wrap"><div class="progress-bar"></div></div>
+      </div>
+
+      <div class="total-row">
+        <span class="total-label">🏅 કુલ ગુણ</span>
+        <span class="total-score">581/600</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEARTFELT MESSAGE -->
+  <div class="glass-card reveal message-card">
+    <div class="section-title"><span class="section-icon">💛</span>પરિવાર તરફથી...</div>
+    <p class="message-text">
+      વ્હાલા <strong>વેદ</strong>,<br><br>
+
+      આ ક્ષણ અમારા માટે ખૂબ જ ખાસ છે. તારી <strong>મહેનત, લગન અને ધ્યેય</strong> જોઈ
+      આજે આખો પરિવાર ગૌરવ અનુભવે છે. 581 ગુણ, 99.84 percentile —
+      આ માત્ર આંકડા નથી, આ <strong>તારી જહેનત, ત્યાગ અને દ્રઢ સંકલ્પ</strong>ની ફળ છે.<br><br>
+
+      વિજ્ઞાનમાં <strong>100/100</strong> — આ સ્કોર ફક્ત પ્રશ્નો સાથે નહીં,
+      <strong>ઉત્કૃષ્ટતા સાથેના પ્રેમ</strong>ની ઓળખ આપે છે.<br><br>
+
+      <strong>ઇશ્વર</strong> તને હંમેશા આ જ ઝળહળ રાખે. જ્ઞાન, સ્વાસ્થ્ય, સુખ —
+      બધું જ ભરપૂર મળો. ભવિષ્ય ઉજ્જ્વળ છે, અને <strong>આ માત્ર શરૂઆત</strong> છે! 🌟
+    </p>
+    <span class="signature">
+      — ભાઈ Jay, અને સમગ્ર Dayani પરિવાર 💛
+    </span>
+  </div>
+
+  <!-- FUN FACTS -->
+  <div class="glass-card reveal">
+    <div class="section-title"><span class="section-icon">🤩</span>કેટલા ઝળહળ છો તું!</div>
+    <div class="facts-list">
+
+      <div class="fact-item">
+        <div class="fact-num">1</div>
+        <div>
+          તારી percentile <strong style="color:var(--gold)">99.84</strong> છે — એટલે કે 100 માંથી <strong style="color:var(--gold)">99.84</strong> બાળકો તારાથી પાછળ છે!
+          ફક્ત <strong style="color:var(--gold)">0.16%</strong> બાળકો આગળ છે. 🚀
+        </div>
+      </div>
+
+      <div class="fact-item">
+        <div class="fact-num">2</div>
+        <div>
+          જો 100 ગુણ = 1 કિ.મી. ગণવામાં આવે, તો તેં <strong style="color:var(--gold)">5.81 કિ.મી.</strong> ની ઝડપ સ્પ્રિન્ટ કરી — full marathon pace! 🏃
+        </div>
+      </div>
+
+      <div class="fact-item">
+        <div class="fact-num">3</div>
+        <div>
+          6 વિષયોમાં <strong style="color:var(--gold)">6 A1 Grade</strong> — ₹ 6 in scoring, but priceless in effort! ✅
+        </div>
+      </div>
+
+      <div class="fact-item">
+        <div class="fact-num">4</div>
+        <div>
+          વિજ્ઞાનમાં <strong style="color:var(--gold)">100/100</strong> — ભૂલ-ઓ ક્યાં ગઈ? Einstein ભૂલ ચૂકે, વેદ નહીં! 🔬
+        </div>
+      </div>
+
+      <div class="fact-item">
+        <div class="fact-num">5</div>
+        <div>
+          ગણિત <strong style="color:var(--gold)">99/100</strong> + વિજ્ઞાન <strong style="color:var(--gold)">100/100</strong> = Engineer/Doctor બંને
+          રસ્તા ખૂલ્લા! 🎓 Future is yours!
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PHOTO GALLERY -->
+  <div class="glass-card reveal">
+    <div class="section-title"><span class="section-icon">📸</span>ફોટો ગૅલૅરી</div>
+    <div class="gallery-grid">
+      <div class="photo-slot">
+        <img src="photo1.jpg" alt="વેદ ફોટો ૧">
+        <div class="photo-icon">📷</div>
+        <div>ફોટો ૧</div>
+        <div style="font-size:0.75rem;opacity:0.6">(src: photo1.jpg)</div>
+      </div>
+      <div class="photo-slot">
+        <img src="photo2.jpg" alt="વેદ ફોટો ૨">
+        <div class="photo-icon">🖼️</div>
+        <div>ફોટો ૨</div>
+        <div style="font-size:0.75rem;opacity:0.6">(src: photo2.jpg)</div>
+      </div>
+      <div class="photo-slot">
+        <img src="photo3.jpg" alt="વેદ ફોટો ૩">
+        <div class="photo-icon">🌟</div>
+        <div>ફોટો ૩</div>
+        <div style="font-size:0.75rem;opacity:0.6">(src: photo3.jpg)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>બનાવ્યો ❤️ <span class="footer-heart">🧡</span> Jay Dayani દ્વારા — Cousin with endless pride</p>
+    <p style="margin-top:0.4rem;font-size:0.8rem">વેદ હરિભાઈ દયાણી · ધોરણ ૧૦ · 2025–26 · 581/600 · 99.84 Percentile</p>
+  </footer>
+
+</div><!-- /page-wrapper -->
+
+<script>
+/* ─────────────────────────────────────────
+   FIREWORKS CANVAS
+───────────────────────────────────────── */
+const canvas = document.getElementById('fireworks-canvas');
+const ctx    = canvas.getContext('2d');
+canvas.width  = window.innerWidth;
+canvas.height = window.innerHeight;
+window.addEventListener('resize', () => {
+  canvas.width  = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+class Particle {
+  constructor(x, y, color) {
+    this.x = x; this.y = y;
+    this.color = color;
+    const angle = Math.random() * Math.PI * 2;
+    const speed = Math.random() * 7 + 2;
+    this.vx = Math.cos(angle) * speed;
+    this.vy = Math.sin(angle) * speed;
+    this.life = 1;
+    this.decay = Math.random() * 0.02 + 0.012;
+    this.size = Math.random() * 3 + 1;
+    this.gravity = 0.12;
+  }
+  update() {
+    this.x += this.vx;
+    this.y += this.vy;
+    this.vy += this.gravity;
+    this.vx *= 0.98;
+    this.life -= this.decay;
+  }
+  draw() {
+    ctx.save();
+    ctx.globalAlpha = this.life;
+    ctx.fillStyle   = this.color;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+const particles = [];
+const fwColors  = ['#FFD700','#FFA500','#FF6B6B','#4FC3F7','#81C784','#CE93D8','#ffffff','#F48FB1'];
+
+function launchFirework() {
+  const x = Math.random() * canvas.width;
+  const y = Math.random() * canvas.height * 0.55;
+  const color = fwColors[Math.floor(Math.random() * fwColors.length)];
+  for (let i = 0; i < 80; i++) {
+    particles.push(new Particle(x, y, color));
+  }
+}
+
+let fwCount = 0;
+function animateFireworks() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  for (let i = particles.length - 1; i >= 0; i--) {
+    particles[i].update();
+    particles[i].draw();
+    if (particles[i].life <= 0) particles.splice(i, 1);
+  }
+  requestAnimationFrame(animateFireworks);
+}
+animateFireworks();
+
+// Launch fireworks on load
+let fwTimer = setInterval(() => {
+  launchFirework();
+  fwCount++;
+  if (fwCount >= 12) clearInterval(fwTimer);
+}, 300);
+// Occasional fireworks after initial burst
+setInterval(launchFirework, 4000);
+
+/* ─────────────────────────────────────────
+   FLOATING STARS
+───────────────────────────────────────── */
+const starField = document.getElementById('starField');
+const starChars = ['⭐','🌟','✨','💛','⚡','🏅'];
+for (let i = 0; i < 22; i++) {
+  const s = document.createElement('span');
+  s.className = 'star';
+  s.textContent = starChars[Math.floor(Math.random() * starChars.length)];
+  s.style.left     = Math.random() * 100 + 'vw';
+  s.style.fontSize = (Math.random() * 1.2 + 0.7) + 'rem';
+  const dur  = Math.random() * 12 + 8;
+  const delay = Math.random() * 10;
+  s.style.animationDuration = dur + 's';
+  s.style.animationDelay    = delay + 's';
+  starField.appendChild(s);
+}
+
+/* ─────────────────────────────────────────
+   CONFETTI
+───────────────────────────────────────── */
+const confettiColors = ['#FFD700','#FF6B6B','#4FC3F7','#81C784','#CE93D8','#FFA500','#ffffff'];
+const confettiContainer = document.getElementById('confettiContainer');
+for (let i = 0; i < 40; i++) {
+  const c = document.createElement('div');
+  c.className = 'confetti-piece';
+  c.style.left = Math.random() * 100 + 'vw';
+  c.style.background = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+  c.style.width  = (Math.random() * 8 + 6) + 'px';
+  c.style.height = (Math.random() * 10 + 8) + 'px';
+  c.style.animationDuration = (Math.random() * 4 + 4) + 's';
+  c.style.animationDelay    = (Math.random() * 5) + 's';
+  c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+  confettiContainer.appendChild(c);
+}
+
+/* ─────────────────────────────────────────
+   BALLOONS on load
+───────────────────────────────────────── */
+const balloonEmojis = ['🎈','🎉','🎊','🎈','💛','🎈'];
+const balloonCont   = document.getElementById('balloonContainer');
+balloonEmojis.forEach((emoji, i) => {
+  const b = document.createElement('div');
+  b.className = 'balloon';
+  b.textContent = emoji;
+  b.style.left  = (10 + i * 15 + Math.random() * 5) + 'vw';
+  b.style.animationDuration = (Math.random() * 3 + 5) + 's';
+  b.style.animationDelay    = (i * 0.25) + 's';
+  b.style.fontSize = (Math.random() * 1.5 + 3) + 'rem';
+  balloonCont.appendChild(b);
+});
+
+/* ─────────────────────────────────────────
+   PROGRESS BARS (IntersectionObserver)
+───────────────────────────────────────── */
+const rows = document.querySelectorAll('.subject-row[data-score]');
+const barObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const row   = entry.target;
+      const score = parseInt(row.dataset.score);
+      const bar   = row.querySelector('.progress-bar');
+      setTimeout(() => { bar.style.width = score + '%'; }, 150);
+      barObserver.unobserve(row);
+    }
+  });
+}, { threshold: 0.3 });
+rows.forEach(r => barObserver.observe(r));
+
+/* ─────────────────────────────────────────
+   SCROLL REVEAL
+───────────────────────────────────────── */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* ─────────────────────────────────────────
+   PHOTO SLOT — show img if it loads
+───────────────────────────────────────── */
+document.querySelectorAll('.photo-slot img').forEach(img => {
+  img.addEventListener('load', () => {
+    img.classList.add('loaded');
+    img.parentElement.querySelectorAll(':not(img)').forEach(el => el.style.display = 'none');
+  });
+  img.addEventListener('error', () => {}); // silence 404s for placeholders
+});
+
+/* ─────────────────────────────────────────
+   SCIENCE POPUP close
+───────────────────────────────────────── */
+function closePopup() {
+  document.getElementById('sciencePopup').style.display  = 'none';
+  document.getElementById('popupOverlay').style.display  = 'none';
+}
+</script>
+</body>
+</html>
